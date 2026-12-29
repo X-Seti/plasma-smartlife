@@ -1,169 +1,76 @@
-X-Seti Jan 2019, 2025 SmartLife Controller Widget for KDE Plasma 6
+# SmartLife Controller - Plasma 6 widget - X-Seti - Jan 2019, Dec 2026
 
-# SmartLife Controller Widget for KDE Plasma 6
+Your Smart Life / Tuya **Tap-to-Run** buttons in the Plasma panel, laid out as they are on the phone,
+and a second tab to switch, dim and colour each light and plug.
 
-A KDE Plasma 6 widget for controlling SmartLife/Tuya ESP-based smart home devices directly from your desktop.
+**Version 2.0.0** - [what's new](Changelog.md)
 
-## Features
+| Buttons | Devices | One lamp |
+|---|---|---|
+| ![Tap-to-Run buttons](docs/buttons.png) | ![Devices](docs/devices.png) | ![Brightness, colour and timer](docs/lamp.png) |
 
-- **Device Discovery**: Automatically scan your network for ESP-based SmartLife devices
-- **Device Control**: Toggle devices on/off, adjust brightness, change colors
-- **Timer Support**: Set timers to automatically turn devices on/off at specified times
-- **ARGB Color Control**: Full RGB color control with visual color picker
-- **Light/Dark Settings**: Adjust brightness from full light to complete darkness
-- **Device Management**: Add, edit, and remove devices with ease
+## Install
 
-## Device Discovery
+From the [releases page](https://github.com/X-Seti/plasma-smartlife/releases):
 
-The widget includes a powerful device discovery tool that can:
-
-1. **Scan for Multiple Device Types**:
-   - ESP devices (devices with "ESP" in their hostname)
-   - Tuya/SmartLife devices (with "TUYA" or "SMARTLIFE" in hostname)
-   - Any potential smart device (comprehensive scan)
-
-2. **Port-Based Detection**:
-   - Identifies devices based on open ports commonly used by IoT devices
-   - Detects devices even without recognizable hostnames
-   - Automatically determines device type based on port patterns
-
-3. **Manual Configuration**:
-   - Add devices manually if automatic detection fails
-   - Specify IP address, name, and type for any device
-   - Edit existing devices through the widget interface
-
-## Requirements
-
-- KDE Plasma 6
-- Python 3.6+
-- Python `requests` package
-
-## Installation
-
-### Using the Installation Script
-
-1. Download and extract the package
-2. Open a terminal in the extracted directory
-3. Run the installation script:
-   ```bash
-   chmod +x install.sh
-   ./install.sh
-   ```
-4. Follow the on-screen instructions
-
-### Manual Installation
-
-If you prefer to install manually:
-
-1. Create the required directories:
-   ```bash
-   mkdir -p ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/ui
-   mkdir -p ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/code
-   mkdir -p ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/config
-   ```
-
-2. Copy the files to their respective locations:
-   ```bash
-   cp metadata.json ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/
-   cp contents/ui/* ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/ui/
-   cp contents/code/* ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/code/
-   cp contents/config/* ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/config/
-   ```
-
-3. Make the Python scripts executable:
-   ```bash
-   chmod +x ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/code/network-scanner.py
-   chmod +x ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller/contents/code/generate-config.py
-   ```
-
-4. Install the required Python package:
-   ```bash
-   pip3 install requests
-   ```
-
-5. Restart Plasma:
-   ```bash
-   kquitapp5 plasmashell && kstart5 plasmashell
-   ```
-
-## Adding the Widget to Your Desktop
-
-1. Right-click on your desktop or panel
-2. Select "Add Widgets"
-3. Search for "SmartLife"
-4. Drag the SmartLife Controller widget to your desktop or panel
-
-## Usage
-
-### Scanning for Devices
-
-1. Click the "Scan Network" button to find all compatible devices on your network
-2. ESP devices will be automatically detected and added to your device list
-
-### Controlling Devices
-
-1. Click on a device to open the detailed control panel
-2. Use the tabs to access different control options:
-   - **Basic**: Power toggle, brightness slider, light temperature
-   - **Colors**: RGB color picker and preset colors
-   - **Timer**: Set automatic on/off timers
-
-### Device Management
-
-1. Click the "Add Device" button to manually add a device
-2. Use the "Scan for ESP Devices" button to automatically find ESP devices
-3. Toggle the "Show Offline" option to display devices that are currently offline
-4. Use the filter box to quickly find specific devices
-
-## Uninstallation
-
-### Using the Uninstallation Script
-
-1. Open a terminal in the package directory
-2. Run the uninstallation script:
-   ```bash
-   chmod +x uninstall.sh
-   ./uninstall.sh
-   ```
-3. Follow the on-screen instructions
-
-### Manual Uninstallation
-
-1. Remove the widget directory:
-   ```bash
-   rm -rf ~/.local/share/plasma/plasmoids/org.kde.plasma.smartlifecontroller
-   ```
-
-2. Restart Plasma:
-   ```bash
-   kquitapp5 plasmashell && kstart5 plasmashell
-   ```
-
-## Troubleshooting
-
-If you encounter any issues:
-
-- **Widget doesn't appear in the widget list**: Try restarting your computer or running `kbuildsycoca5` in a terminal
-- **Network scanning doesn't work**: Make sure Python and the requests package are installed
-- **Device control doesn't work**: Check that your devices are on the same network as your computer
-- **Errors in the widget**: Check the Plasma logs using `journalctl -f -u plasma*`
-
-## File Structure
-
-All files have standardized headers indicating their location and purpose:
-
-```
-// Should be in: contents/ui/main.qml
-// X-Seti Jan 2019, 2025 - main.qml
-// SmartLife Controller Widget - Main UI
+```bash
+kpackagetool6 -t Plasma/Applet -i org.mooheda.smartlife-2.0.0.plasmoid      # -u to update
 ```
 
-This makes it easy to identify where each file belongs in the project structure.
+or from a clone of this repo: `bash update.sh` (run it again to update). It needs Python 3, and on Debian and
+Ubuntu `python3-venv`.
 
-## License
+Add **SmartLife Controller** to the panel and open it. The first time, it shows one command to run in
+a terminal, with the Smart Life app to hand:
 
-This widget is released under the GPL v3 License.
+1. In the app: **Me > the cog > Account and Security > User Code**. Type it into the terminal.
+2. Scan the QR code with the app's own scanner and confirm.
 
-## Attribution
+After adding a device: Settings > Devices and buttons > Look for new ones.
 
-Created by X-Seti, Jan 2019-2025.
+## Buttons
+
+Press one to run it: a tick means it ran, a cross means it didn't (the reason shows below). Colours and
+icons are worked out from the names - one colour per room, a sun for "Brighter", a moon for "Dimmer" - because
+Tuya doesn't pass on the ones from the app. **Right-click** a button to change its name, colour or icon, or hide it.
+
+## Devices
+
+A switch for each one. **Right-click** it (or press its arrow) for everything it can do: brightness, warm to cool
+white, colours or exact red, green and blue, a timer that turns it off or on later, and for plugs the power used,
+child lock and what happens after a power cut. Weekly schedules are made in the app.
+
+The **refresh** button asks everything again at once; otherwise it happens every few seconds while the widget is open.
+
+## Settings
+
+Icon size and style, text size, one or two lines for names, whether lamps that are off at the wall (and their
+buttons) are dimmed, hidden or shown as usual, and which devices and buttons are in the widget.
+**Look for new ones** fetches what you've added in the app, without the QR code.
+
+## What goes where
+
+- **Tap-to-Run buttons** run in Tuya's cloud, as they do from the phone, so they need the internet and a kept sign-in.
+- **Devices** are switched straight over your own network where they answer, with no internet. The rest - behind a
+  hub, or refusing direct commands - go through Tuya, like the phone.
+- The sign-in uses Home Assistant's public Tuya registration. The sign-in and the devices' keys are kept in
+  `~/.config/plasma-smartlife`, readable by you alone. `smartlife signout` ends the sign-in and removes it.
+- If Tuya ever stops allowing that registration, signing in and Tap-to-Runs would stop; devices already set up that
+  answer on your network would carry on.
+
+## In a terminal
+
+```
+smartlife press "All Lights"                 run a Tap-to-Run
+smartlife set "Desk lamp" switch_led on      switch one device
+smartlife list                               what each device can do
+```
+
+Tests: `python3 tests/test_smartlife.py` (needs tinytuya; touches no real device).
+
+## Remove it
+
+`bash ~/.local/share/plasma/plasmoids/org.mooheda.smartlife/contents/code/setup.sh --remove` signs out and removes the
+program, keys and settings; then uninstall the widget from Add Widgets.
+
+Not made by, or connected with, Tuya or Smart Life. Licence: GPL-3.0-or-later.

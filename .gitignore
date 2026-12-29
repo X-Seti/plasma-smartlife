@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*~
+*.swp
+dist/
+# the 2025 version, kept here on this computer; its files are in the git history
+old/

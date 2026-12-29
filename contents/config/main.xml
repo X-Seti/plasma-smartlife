@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- X-Seti - Dec 2026 - SmartLife Controller: settings - this belongs in contents/config/main.xml - Version: 3 -->
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <entry name="looks" type="String"><label>Colours and icons chosen for the buttons, and which buttons and devices are left out: {id: {color, icon, hidden}}</label><default>{}</default></entry>
+    <entry name="page" type="Int"><label>0 = buttons, 1 = devices</label><default>0</default></entry>
+    <entry name="tileSize" type="Int"><label>Buttons: icon size in pixels</label><default>64</default></entry>
+    <entry name="tileStyle" type="String"><label>square, round, soft, plain or mono</label><default>square</default></entry>
+    <entry name="fontSize" type="Int"><label>Text size in points</label><default>9</default></entry>
+    <entry name="nameLines" type="Int"><label>Lines for a button's name: 1 or 2</label><default>2</default></entry>
+    <entry name="offWall" type="String"><label>Buttons and devices that are off at the wall: dim, normal or hide</label><default>dim</default></entry>
+  </group>
+</kcfg>

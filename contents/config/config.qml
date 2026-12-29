@@ -1,14 +1,10 @@
-// Should be in: contents/config/config.qml
-// X-Seti Jan 2019, 2025 - config.qml
-// SmartLife Controller Widget - Configuration Schema
-
-import QtQuick
+/*
+ * X-Seti - Dec 2026 - SmartLife Controller: the pages of the settings window
+ * this belongs in contents/config/config.qml - Version: 1
+ */
 import org.kde.plasma.configuration
 
 ConfigModel {
-    ConfigCategory {
-        name: "General"
-        icon: "configure"
-        source: "configGeneral.qml"
-    }
+    ConfigCategory { name: i18n("Look"); icon: "preferences-desktop-icons"; source: "ConfigLook.qml" }
+    ConfigCategory { name: i18n("Devices and buttons"); icon: "org.mooheda.smartlife"; source: "ConfigItems.qml" }
 }

@@ -1,23 +1,16 @@
 {
-  "_comment": "Should be in: metadata.json (root directory)",
-  "_author": "X-Seti Jan 2019, 2025 - metadata.json",
-  "_description": "SmartLife Controller Widget - Metadata",
-  
-  "KPlugin": {
-    "Authors": [
-      {
-        "Email": "xseti@example.com",
-        "Name": "X-Seti"
-      }
-    ],
-    "Category": "System Information",
-    "Description": "Control SmartLife/Tuya devices on your network",
-    "Icon": "preferences-system-network-sharing",
-    "Id": "org.kde.plasma.smartlifecontroller",
-    "Name": "SmartLife Controller",
-    "Version": "1.0",
-    "Website": "https://github.com/x-seti/plasma-smartlife"
-  },
-  "X-Plasma-API-Minimum-Version": "6.0",
-  "KPackageStructure": "Plasma/Applet"
+    "KPlugin": {
+        "Authors": [ { "Email": "keithvc1972.dev@gmail.com", "Name": "X-Seti (Mooheda)" } ],
+        "Category": "Utilities",
+        "Description": "Switch, dim and colour your Smart Life / Tuya lights and plugs from the panel, and press your Tap-to-Run buttons",
+        "Icon": "org.mooheda.smartlife",
+        "Id": "org.mooheda.smartlife",
+        "Name": "SmartLife Controller",
+        "Version": "2.0.0",
+        "Website": "https://github.com/X-Seti/plasma-smartlife",
+        "BugReportUrl": "https://github.com/X-Seti/plasma-smartlife/issues",
+        "License": "GPL-3.0-or-later"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "KPackageStructure": "Plasma/Applet"
 }

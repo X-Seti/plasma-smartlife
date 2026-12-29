@@ -1,0 +1,47 @@
+# X-Seti (Mooheda) - Dec 2026 - SmartLife Controller - test, build the .plasmoid and draft the release
+#
+# Push a tag like v2.0.0  ->  runs the tests (pretend devices only), builds dist/*.plasmoid and makes a DRAFT
+# GitHub release with the notes from packaging/RELEASE_NOTES-<version>.md. Check it, then click Publish.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install -q tinytuya
+          /tmp/venv/bin/python tests/test_smartlife.py
+
+      - name: Build
+        run: |
+          VER="$(python3 -c "import json; print(json.load(open('metadata.json'))['KPlugin']['Version'])")"
+          if [ "$GITHUB_REF_TYPE" = tag ] && [ "$GITHUB_REF_NAME" != "v$VER" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match version $VER"; exit 1
+          fi
+          bash packaging/build-release.sh
+          echo "VER=$VER" >> "$GITHUB_ENV"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smartlife-controller
+          path: dist/*
+
+      - name: Draft the release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 && gh release upload "$GITHUB_REF_NAME" dist/* --clobber \
+            || gh release create "$GITHUB_REF_NAME" dist/* --draft --title "SmartLife Controller $VER" --notes-file "packaging/RELEASE_NOTES-$VER.md"
