@@ -1,7 +1,7 @@
-# KDE Store text - SmartLife Controller 2.0.0
+# KDE Store text - Plasma-SmartLife 2.0.1
 
 **Category:** Plasma 6 Widgets
-**File:** org.mooheda.smartlife-2.0.0.plasmoid
+**File:** org.mooheda.smartlife-2.0.1.plasmoid
 **Pictures:** docs/buttons.png, docs/devices.png, docs/lamp.png
 **Licence:** GPL-3.0-or-later
 **Source:** https://github.com/X-Seti/plasma-smartlife

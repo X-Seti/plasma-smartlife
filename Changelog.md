@@ -1,4 +1,7 @@
-# Changelog - SmartLife Controller, X-Seti (Mooheda)
+# Changelog - Plasma-SmartLife, X-Seti (Mooheda)
+
+## 2.0.1 - 2026-12-30
+- The widget is called **Plasma-SmartLife** in the widget list now, the same as on the KDE Store (it was SmartLife Controller). Settings and sign-in are kept.
 
 ## 2.0.0 - 2026-12-29
 A complete rewrite for Plasma 6.

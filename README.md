@@ -1,9 +1,9 @@
-# SmartLife Controller - Plasma 6 widget - X-Seti - Jan 2019, Dec 2026
+# Plasma-SmartLife - Plasma 6 widget - X-Seti - Jan 2019, Dec 2026
 
 Your Smart Life / Tuya **Tap-to-Run** buttons in the Plasma panel, laid out as they are on the phone,
 and a second tab to switch, dim and colour each light and plug.
 
-**Version 2.0.0** - [what's new](Changelog.md)
+**Version 2.0.1** - [what's new](Changelog.md)
 
 | Buttons | Devices | One lamp |
 |---|---|---|
@@ -14,13 +14,13 @@ and a second tab to switch, dim and colour each light and plug.
 From the [releases page](https://github.com/X-Seti/plasma-smartlife/releases):
 
 ```bash
-kpackagetool6 -t Plasma/Applet -i org.mooheda.smartlife-2.0.0.plasmoid      # -u to update
+kpackagetool6 -t Plasma/Applet -i org.mooheda.smartlife-2.0.1.plasmoid      # -u to update
 ```
 
 or from a clone of this repo: `bash update.sh` (run it again to update). It needs Python 3, and on Debian and
 Ubuntu `python3-venv`.
 
-Add **SmartLife Controller** to the panel and open it. The first time, it shows one command to run in
+Add **Plasma-SmartLife** to the panel and open it. The first time, it shows one command to run in
 a terminal, with the Smart Life app to hand:
 
 1. In the app: **Me > the cog > Account and Security > User Code**. Type it into the terminal.

@@ -5,8 +5,8 @@
         "Description": "Switch, dim and colour your Smart Life / Tuya lights and plugs from the panel, and press your Tap-to-Run buttons",
         "Icon": "org.mooheda.smartlife",
         "Id": "org.mooheda.smartlife",
-        "Name": "SmartLife Controller",
-        "Version": "2.0.0",
+        "Name": "Plasma-SmartLife",
+        "Version": "2.0.1",
         "Website": "https://github.com/X-Seti/plasma-smartlife",
         "BugReportUrl": "https://github.com/X-Seti/plasma-smartlife/issues",
         "License": "GPL-3.0-or-later"

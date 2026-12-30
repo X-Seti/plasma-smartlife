@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # X-Seti - Dec 2026 - SmartLife Controller: install the widget, or update it, from this folder
 #this belongs in update.sh - Version: 3
-# Usage: bash update.sh      then add "SmartLife Controller" to the panel; it shows the setup command
+# Usage: bash update.sh      then add "Plasma-SmartLife" to the panel; it shows the setup command
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
